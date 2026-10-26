@@ -80,7 +80,7 @@ jobs:
           const fx = await imp(process.argv[3])
           const out = process.argv[4]
 
-          const KIND_NAMES = ['spawn', 'restart', 'exit', 'down', 'deliver', 'delivers']
+          const KIND_NAMES = [...ae.KIND_NAMES] // the order is the spec's law (t27 actor_events KIND_NAMES); no second home
           const N = 24
           const invariants = (ok, msg) => { if (!ok) { console.error('::error::seed rejected: ' + msg); process.exit(1) } }
           invariants(ae.REPLAY_EVENTS === N, 'REPLAY_EVENTS is not ' + N)
