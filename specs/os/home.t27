@@ -5,8 +5,9 @@
 ; owns the 27 quads, the realms, the fills, the fit, the hit test and the open/back state. This
 ; module does not copy any of them; it names the parts, the targets that run them, and the boot
 ; order, so a reader of this repository knows where to go. Epic: gHashTag/t27#10782.
-; Targets: the trios macOS app (QueenUILib host, milestone M2) and the AX7203 FPGA board
-; (milestones M4-M7). A target is "planned" until its milestone lands; nothing here claims more.
+; Targets: the trios macOS app (QueenUILib host, milestone M2), the AX7203 FPGA board
+; (milestones M4-M7) and the iPad (TARGET_IPAD, milestone M8). A target is "planned" until its
+; milestone lands; nothing here claims more.
 
 module T27osHome;
 
@@ -17,12 +18,18 @@ pub const EPIC : str = "gHashTag/t27#10782";
 
 pub const TARGET_TRIOS : u32 = 0;      // macOS, QueenUILib draws generated code from the spec
 pub const TARGET_AX7203 : u32 = 1;     // FPGA, gen-verilog of hit test, fills and state
-pub const TARGET_COUNT : u32 = 2;
-pub const TARGET_NAMES : str = "trios,ax7203";
+pub const TARGET_IPAD : u32 = 2;       // iPad, t27b generates iOS Mach-O from the spec
+pub const TARGET_COUNT : u32 = 3;
+pub const TARGET_NAMES : str = "trios,ax7203,ipad";
 
 pub const TS_PLANNED : u8 = 0;
 pub const TS_RUNS : u8 = 1;
-pub const TARGET_STATUS : [2]u8 = [0, 0];
+pub const TARGET_STATUS : [3]u8 = [0, 0, 0];
+
+// iOS platform constants for t27b Mach-O backend (t27b build --macho --target ipad)
+pub const PLATFORM_IOS : u32 = 7;      // <mach-o/loader.h> platform type for iOS device
+pub const MINOS_IOS_17_0 : u32 = 0x00110000;  // iOS 17.0 minimum version
+pub const MH_EXECUTE : u32 = 2;        // executable file type (vs MH_OBJECT for macOS)
 
 pub const BOOT_POWER : u32 = 0;        // board or app starts
 pub const BOOT_HOME : u32 = 1;         // the 27-petal triangle, no petal open
