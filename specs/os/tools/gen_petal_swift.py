@@ -386,12 +386,54 @@ extension Int {{
 }}
 '''
 
-    output_path = 'specs/os/tools/generated/ChatPetal_iOS.swift'
+    # MARK: - macOS constants for QueenUILib (generated from chat_petal.t27)
+    macos_constants = f'''//
+// Generated from .t27 specifications — DO NOT EDIT BY HAND
+// Source: specs/os/petals/chat_petal.t27, specs/os/home.t27
+// Petal {petal_index} ({petal_letter}): {petal_name}
+// φ² + 1/φ² = 3 = TRINITY
+//
+
+import SwiftUI
+
+public struct Petal{petal_letter}Constants {{
+    public static let index: Int = {petal_index}
+    public static let letter: String = "{petal_letter}"
+    public static let name: String = "{petal_name}"
+    public static let formula: String = "{petal_formula}"
+    public static let realm: Int = {petal_realm}
+    public static let realmName: String = "{realm_name}"
+    public static let realmColor: Color = Color(red: {realm_r}/255.0, green: {realm_g}/255.0, blue: {realm_b}/255.0)
+    public static let svgWidth: CGFloat = {svg_width}
+    public static let svgHeight: CGFloat = {svg_height}
+    public static let svgCenterX: CGFloat = {svg_cx}
+    public static let svgCenterY: CGFloat = {svg_cy}
+    public static let rawBlocks: [[CGPoint]] = [
+        [
+            CGPoint(x: {v0_x/1000.0}, y: {v0_y/1000.0}),
+            CGPoint(x: {v1_x/1000.0}, y: {v1_y/1000.0}),
+            CGPoint(x: {v2_x/1000.0}, y: {v2_y/1000.0}),
+            CGPoint(x: {v3_x/1000.0}, y: {v3_y/1000.0}),
+        ]
+    ]
+    public static let normalOpacity: Double = {normal_opacity}/100.0
+    public static let outlineWidth: CGFloat = {outline_width}
+    public static let fitScale: Double = {fit_scale}/100.0
+}}
+'''
+
+    macos_output_path = 'specs/os/tools/generated/PetalCHATConstants_macOS.swift'
     import os
+    os.makedirs('specs/os/tools/generated', exist_ok=True)
+    with open(macos_output_path, 'w') as f:
+        f.write(macos_constants)
+    print(f"\nGenerated macOS constants: {macos_output_path}")
+
+    output_path = 'specs/os/tools/generated/ChatPetal_iOS.swift'
     os.makedirs('specs/os/tools/generated', exist_ok=True)
     with open(output_path, 'w') as f:
         f.write(swift)
-    print(f"\nGenerated: {output_path}")
+    print(f"Generated iOS app: {output_path}")
     print(f"iPad screen: {ipad_width}x{ipad_height} @{ipad_scale}x {ipad_orient}")
 
 if __name__ == '__main__':
