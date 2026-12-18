@@ -1,0 +1,105 @@
+// SPDX-License-Identifier: Apache-2.0
+// specs/os/petals/chat_petal.t27 -- petal C / CHAT (block 0, RAZUM realm).
+// Shared drawing layer: geometry, color, name and formula live here once;
+// both macOS (QueenUILib) and iPad (t27b-generated iOS) render from this spec.
+// This is the single source of truth for pixel-exact "один в один".
+// Phi: phi^2 + 1/phi^2 = 3 | TRINITY
+
+module T27osPetalChat;
+
+// --- petal identity ---
+pub const PETAL_INDEX : u32 = 0;      // block 0 in the 27-petal triangle
+pub const PETAL_LETTER : str = "C";   // C = Gimel, compiler core
+pub const PETAL_NAME : str = "CHAT";
+pub const PETAL_FORMULA : str = "phi = 1.618";
+
+// --- realm ---
+pub const PETAL_REALM : u32 = 0;      // 0 = RAZUM (outer ring, blocks 0-8)
+pub const REALM_NAME : str = "RAZUM";
+pub const REALM_COLOR_R : u8 = 255;   // Gold
+pub const REALM_COLOR_G : u8 = 215;
+pub const REALM_COLOR_B : u8 = 0;
+
+// --- geometry (SVG canvas 596x526, center 298x263) ---
+// 4 vertices of petal block 0, in milli-units of the SVG viewBox.
+pub const PETAL_VERTEX_COUNT : u32 = 4;
+
+// Vertex 0
+pub const V0_X : u32 = 296767;  // 296.767 * 1000
+pub const V0_Y : u32 = 435228;  // 435.228 * 1000
+// Vertex 1
+pub const V1_X : u32 = 236563;  // 236.563 * 1000
+pub const V1_Y : u32 = 329491;  // 329.491 * 1000
+// Vertex 2
+pub const V2_X : u32 = 211501;  // 211.501 * 1000
+pub const V2_Y : u32 = 373560;  // 373.56 * 1000
+// Vertex 3
+pub const V3_X : u32 = 296767;  // 296.767 * 1000
+pub const V3_Y : u32 = 523496;  // 523.496 * 1000
+
+// SVG canvas constants (from photon_trinity_canvas.zig)
+pub const SVG_WIDTH  : u32 = 596;
+pub const SVG_HEIGHT : u32 = 526;
+pub const SVG_CENTER_X : u32 = 298;
+pub const SVG_CENTER_Y : u32 = 263;
+
+// --- rendering ---
+pub const NORMAL_OPACITY : u32 = 22;   // 0.22 * 100
+pub const OUTLINE_WIDTH : u32 = 1;     // 1.0px white outline
+pub const FIT_SCALE : u32 = 63;        // 0.63 * 100, fit factor
+
+// --- mapping to screen ---
+pub const SCREEN_FOR_BLOCK : u32 = 0;  // Screen.chat (Queen Navigation)
+
+// --- tests ---
+test petal_index_is_zero {
+    assert PETAL_INDEX == 0;
+}
+
+test petal_name_is_chat {
+    assert PETAL_NAME == "CHAT";
+}
+
+test petal_formula_is_phi {
+    assert PETAL_FORMULA == "phi = 1.618";
+}
+
+test petal_realm_is_razum {
+    assert PETAL_REALM == 0;
+}
+
+test realm_color_is_gold {
+    assert REALM_COLOR_R == 255;
+    assert REALM_COLOR_G == 215;
+    assert REALM_COLOR_B == 0;
+}
+
+test svg_canvas_dimensions {
+    assert SVG_WIDTH == 596;
+    assert SVG_HEIGHT == 526;
+    assert SVG_CENTER_X == 298;
+    assert SVG_CENTER_Y == 263;
+}
+
+test vertex_count_is_four {
+    assert PETAL_VERTEX_COUNT == 4;
+}
+
+test vertices_match_svg_coordinates {
+    assert V0_X == 296767 and V0_Y == 435228;
+    assert V1_X == 236563 and V1_Y == 329491;
+    assert V2_X == 211501 and V2_Y == 373560;
+    assert V3_X == 296767 and V3_Y == 523496;
+}
+
+test fit_scale_is_sixty_three_percent {
+    assert FIT_SCALE == 63;
+}
+
+test normal_opacity_is_twenty_two {
+    assert NORMAL_OPACITY == 22;
+}
+
+test outline_width_is_one {
+    assert OUTLINE_WIDTH == 1;
+}
