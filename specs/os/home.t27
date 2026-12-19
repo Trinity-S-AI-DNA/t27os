@@ -32,9 +32,12 @@ pub const MINOS_IOS_17_0 : u32 = 0x00110000;  // iOS 17.0 minimum version
 pub const MH_EXECUTE : u32 = 2;        // executable file type (vs MH_OBJECT for macOS)
 
 // iPad screen parameters for "один в один" rendering vs macOS T27 OS
-pub const IPAD_SCREEN_WIDTH  : u32 = 2732;   // iPad Pro 12.9" 2nd gen, @2x
-pub const IPAD_SCREEN_HEIGHT : u32 = 2048;
-pub const IPAD_SCALE         : u32 = 2;      // @2x scale factor
+// Values are in PHYSICAL PIXELS (@2x scale). Logical points = width/scale x height/scale =
+// 1366 x 1024 points. Do not confuse with UI points.
+// iPad Pro 12.9" 2nd gen: 2732x2048 px @2x = 1366x1024 pt
+pub const IPAD_SCREEN_WIDTH  : u32 = 2732;   // PHYSICAL PIXELS (not points)
+pub const IPAD_SCREEN_HEIGHT : u32 = 2048;   // PHYSICAL PIXELS (not points)
+pub const IPAD_SCALE         : u32 = 2;      // @2x scale factor -> logical points = width/scale
 pub const IPAD_ORIENTATION   : str = "landscape";  // target orientation for pixel-exact compare
 
 pub const BOOT_POWER : u32 = 0;        // board or app starts
